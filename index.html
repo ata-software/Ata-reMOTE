@@ -1,0 +1,70 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061946"><title>ATA Remote</title><link href="controls.css" rel="stylesheet"><link href="style.css" rel="stylesheet">
+<link href="remote.css" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>
+#cinema #stage{display:flex;flex-direction:row!important;direction:ltr}
+#cinema #livePad{margin-left:0;margin-right:env(safe-area-inset-right,0px)}
+@media(orientation:portrait){#cinema #stage{flex-direction:column!important}#cinema #livePad{margin:0 10px}}
+</style><body><div id="shell">
+<header><i class="logo"></i>ATA Remote<button id="exit" title="Bağlantıyı kapat"></button></header>
+<nav></nav>
+<main>
+<section id="transfer">
+<h1 class="desktop">Dosya aktarımı</h1>
+<div class="split">
+<div class="glass desktop pair"><h2>Cihaz ekle</h2><canvas id="code"></canvas><strong id="scan">Kamerayla okut</strong><select id="ips" hidden></select></div>
+<div class="glass target">
+<button id="device"><span id="symbol"></span><span><b><i id="dot"></i><span id="name">Bağlantı bekleniyor</span></b><small id="status">QR kodu okut</small></span><span id="arrow"></span></button>
+<div id="drop"><div class="folder"></div><h2 class="desktop">Dosyaları buraya bırak</h2><button class="primary" id="pick">Dosya seç</button><input type="file" multiple hidden id="picker"></div>
+</div></div>
+<div id="notice" hidden role="status"></div><div id="current"></div><br><div class="glass box"><h2>Metin paylaş</h2><textarea maxlength="15000" placeholder="Buraya metin veya bağlantı yapıştır" id="input"></textarea><button class="primary" id="send">Gönder</button><p id="shared"></p><button id="copy">Metni kopyala</button></div>
+
+</section>
+<section id="hub" hidden>
+<div class="line heading"><h1>Kontrol merkezi</h1><span id="connection">Bağlı değil</span></div>
+<div id="pairPhone" class="glass box">
+<div class="beacon" id="qrIcon"></div><h2>Bilgisayarına bağlan</h2>
+<p id="pairText">İlk bağlantıda PC’de “İlk kurulum”u aç. Sertifika kodunu iPhone’un Kamera uygulamasıyla okut. Kurulumu bitirince buradan eşleşme kodunu tara.</p>
+<button class="primary" id="scanNow">QR kodu okut</button><button id="retryPair" hidden>Tekrar bağlan</button>
+<small id="offline">Çevrimdışı dosyalar hazırlanıyor…</small></div>
+<div id="pcPanel" class="glass">
+<div id="pcQr"></div>
+<div class="explain"><h2 id="pcTitle">Telefonunu eşleştir</h2><p id="pcText">Telefonda ATA Remote’u aç ve QR kodu okut.</p>
+<div class="tools"><button id="setup">İlk kurulum</button><button id="remember">Bu telefona güven</button><button id="forget">Bağlantıyı kaldır</button></div>
+<div id="install" hidden><b>iPhone için sertifika</b><p>1. Aşağıdaki kodu iPhone’un Kamera uygulamasıyla okut. Ayarlar → Profil İndirildi bölümünde SHA-256 değerini PC ile karşılaştır. Yalnızca eşleşiyorsa yükle.</p><p>2. Ayarlar → Genel → Hakkında → Sertifika Güven Ayarları bölümünde bu sertifikaya tam güven ver.</p><p>3. Kurulumu kapat ve eşleşme kodunu ATA Remote içinden okut. Kurulum açıkken indirme bağlantısı geçerli. Oturumda 5 dakika sınırı yok.</p><canvas id="certQr"></canvas><small id="finger"></small><button id="certFolder">Sertifika dosyasını göster</button></div>
+</div></div>
+<div id="boards">
+<div class="telemetry" id="stats"></div>
+<div class="tiles" id="tiles"></div>
+<div id="cameraView" class="glass" hidden><div class="line"><h2>Telefon kamerası</h2><button id="camOff">Durdur</button></div><img id="camImage"></div>
+</div></section>
+<section hidden><h1>Kumanda</h1>
+<div id="remoteTools" class="glass"><button id="remoteStart"></button><button id="share"></button></div>
+<div id="mirror" class="glass" hidden><div><h2>Telefon dokunmatiği</h2><p>Telefonda açık olan ATA Remote sayfasını yönet. Bir düğmeye dokun veya kaydır.</p><button id="closeMirror">Kapat</button></div><div id="phoneMap"></div></div><div class="glass box"><h2>PC medya kontrolü</h2><div id="song"><img id="artwork" hidden><div><b id="track">Medya</b><small id="artist"></small><progress id="timeline" max="1" value="0"></progress></div></div><div id="media"></div>
+<div class="volume"><div class="line"><label for="level">Bilgisayar sesi</label><output id="value">—</output></div>
+<input aria-label="Ses seviyesi" type="range" min="0" max="100" id="level" disabled>
+<button id="mute" disabled aria-pressed="false">Sessiz</button></div></div></section>
+<section hidden><h1>Geçmiş</h1><div id="history"></div></section>
+<section hidden><h1>Ayarlar</h1><div class="glass box"><h2>ATA Remote · 0.4.2</h2><p>Bağlantı yerel ağ üzerinden kurulur. Sadece kendi cihazlarını eşleştir.</p><p id="path"></p><button id="open">Klasörü aç</button><button id="disconnect">Eşleşmeyi kaldır</button><button id="quit">ATA Remote’i kapat</button><p>Developed by ATA SOFTWARE</p></div></section>
+</main></div>
+<div id="badge" hidden><span>● Ekran yayında</span><button id="kill">Durdur</button></div>
+<div id="surface" hidden><div class="line barTop"><button id="leaveSurface">‹ Geri</button><b id="surfaceTitle"></b><span id="feedback"></span></div><div id="content"></div></div>
+<div id="cinema" hidden><div id="stage">
+<div class="viewPane"><canvas id="desktopImage" width="1" height="1"></canvas><span id="signal">Görüntü bekleniyor…</span></div>
+<div id="livePad" hidden><div id="track"><div id="glide">Touchpad<small>İki parmakla kaydır</small></div><div id="rail" aria-label="Kaydır">⌃<i></i>⌄</div></div><div id="clicks"><button id="lmb">Sol</button><button id="rmb">Sağ</button></div></div>
+</div>
+<div class="dock"><button id="closeView">‹</button><select id="display"></select><select id="quality"><option value="balanced">Dengeli</option><option value="full">Tam çözünürlük</option><option value="fast">Hızlı</option></select>
+<button id="mouseNow">Fare</button><button id="typeNow">Klavye</button><button id="delNow">Del</button><button id="playNow">Oyun</button><button id="expand">⛶</button><span id="fps"></span></div>
+<div id="game" hidden><div id="stick"><i></i></div><div id="abxy"></div></div></div>
+<div id="access" hidden><span id="accessLabel"></span><button id="revoke">Durdur</button></div>
+<div id="desk" hidden>
+<div class="topline"><button id="back">‹ Geri</button><b>ATA Remote</b><span id="live"></span><button id="qKey">TR Q</button><button id="fKey">TR F</button><button id="extra">Num</button><button id="help">?</button></div>
+<div id="keys"></div>
+<div id="mouse"><div id="pad"><span>Touchpad</span><small>İki parmakla kaydır</small></div><div class="clicks"><button id="left">Sol</button><button id="right">Sağ</button></div></div>
+
+</div><dialog><h2 id="title"></h2><p id="body"></p><button class="primary" id="yes">Onayla</button><button id="no">Reddet</button></dialog><div id="toast" hidden></div>
+<script src="qr.js"></script><script src="icons.js"></script><dialog id="gallery" aria-labelledby="photoTitle">
+<div class="line"><h2 id="photoTitle">Fotoğraflar’a kaydet</h2><button id="dismiss" aria-label="Kapat">✕</button></div>
+<div id="preview"></div><b id="mediaName"></b>
+<p id="saveHint"></p>
+<button class="primary" id="shareFile" hidden>Paylaş</button>
+<a id="downloadMedia" class="save">Dosya Olarak İndir</a>
+</dialog><script src="gallery.js"></script><script src="jsQR.js"></script><script src="app.js"></script><script src="controls.js"></script><script src="remote.js"></script></body></html>
